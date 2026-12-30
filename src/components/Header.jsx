@@ -30,9 +30,25 @@ export default function Header() {
 
   return (
     <header className={cn('site-header', scrolled && 'is-scrolled')}>
-      <div className="announce">
-        <span className="announce__dot" aria-hidden="true" />
-        <span>XGamingUniverse111 · Portal oficial de videojuegos, comunidad y novedades.</span>
+      <div className="announce announce--logo" aria-label="XGamingUniverse111">
+        <div className="announce__logo" aria-hidden="true">
+          <span className="announce__wordmark">XGamingUniverse</span>
+          <span className="announce__digits">
+            <span className="digit-wrap">
+              <span className="digit digit--1">1</span>
+              <span className="digit-spark" />
+            </span>
+            <span className="digit-wrap">
+              <span className="digit digit--2">1</span>
+              <span className="digit-spark" />
+            </span>
+            <span className="digit-wrap">
+              <span className="digit digit--3">1</span>
+              <span className="digit-spark" />
+            </span>
+          </span>
+        </div>
+        <span className="sr-only">XGamingUniverse111</span>
       </div>
       <div className="container header__inner">
         <Link to="/" className="brand" aria-label="Ir al inicio de XGamingUniverse111">

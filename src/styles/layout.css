@@ -1,4 +1,4 @@
-/* Anuncio y cabecera */
+/* Franja superior: logotipo animado */
 .announce {
   display: flex;
   align-items: center;
@@ -19,6 +19,149 @@
   background: #f472b6;
   box-shadow: 0 0 10px rgba(244, 114, 182, 0.9);
   animation: pulseDot 2.2s ease-in-out infinite;
+}
+
+.announce--logo {
+  position: relative;
+  min-height: 40px;
+  padding: 7px 14px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 55% 140% at 50% 50%, rgba(139, 92, 246, 0.22), transparent 70%),
+    radial-gradient(ellipse 30% 120% at 25% 50%, rgba(56, 189, 248, 0.10), transparent 70%),
+    radial-gradient(ellipse 30% 120% at 75% 50%, rgba(236, 72, 153, 0.12), transparent 70%),
+    linear-gradient(180deg, #0a0812 0%, #0d0918 100%);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+  box-shadow: 0 1px 0 rgba(236, 72, 153, 0.12), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.announce--logo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.10) 30%, rgba(236, 72, 153, 0.08) 50%, rgba(56, 189, 248, 0.10) 70%, transparent);
+  opacity: 0.9;
+}
+.announce__logo {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.02em;
+  width: 100%;
+  max-width: 100%;
+  font-family: 'Orbitron', 'Rajdhani', 'Saira Condensed', 'Segoe UI', Arial Black, sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.82rem, 3.8vw, 1.28rem);
+  line-height: 1.1;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 0 18px rgba(139, 92, 246, 0.22);
+  transform: translateZ(0);
+}
+.announce__wordmark {
+  color: #f2ecff;
+  background: linear-gradient(180deg, #ffffff 0%, #d7c9ff 45%, #aebdff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.18));
+}
+.announce__digits {
+  display: inline-flex;
+  align-items: baseline;
+  margin-left: 0.04em;
+  perspective: 420px;
+  perspective-origin: 50% 50%;
+}
+.digit-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.01em;
+  transform-style: preserve-3d;
+}
+.digit {
+  display: inline-block;
+  color: #f3a6ff;
+  background: linear-gradient(180deg, #ffb7f5 0%, #e879f9 35%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55)) drop-shadow(0 0 14px rgba(168, 85, 247, 0.35));
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  will-change: transform, filter;
+  animation: digitSpin 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.digit--1 { animation-delay: 0s; }
+.digit--2 { animation-delay: 0.32s; }
+.digit--3 { animation-delay: 0.64s; }
+
+/* Destello al completar el giro */
+.digit-spark {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: -0.35em;
+  margin-top: -0.35em;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(244,114,182,0.85) 25%, rgba(168,85,247,0.0) 70%);
+  opacity: 0;
+  transform: scale(0.2);
+  filter: blur(0.5px);
+  mix-blend-mode: screen;
+  animation: digitSpark 3.4s ease-out infinite;
+}
+.digit-wrap:nth-child(1) .digit-spark { animation-delay: 0s; }
+.digit-wrap:nth-child(2) .digit-spark { animation-delay: 0.32s; }
+.digit-wrap:nth-child(3) .digit-spark { animation-delay: 0.64s; }
+
+@keyframes digitSpin {
+  0% {
+    transform: rotateY(0deg);
+    filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55)) drop-shadow(0 0 14px rgba(168, 85, 247, 0.35));
+  }
+  55% {
+    transform: rotateY(-360deg);
+    filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.8)) drop-shadow(0 0 22px rgba(168, 85, 247, 0.55));
+  }
+  60%, 100% {
+    transform: rotateY(-360deg);
+    filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55)) drop-shadow(0 0 14px rgba(168, 85, 247, 0.35));
+  }
+}
+
+@keyframes digitSpark {
+  0%, 48% { opacity: 0; transform: scale(0.2); }
+  55% { opacity: 0; transform: scale(0.3); }
+  60% { opacity: 0.95; transform: scale(1.15); }
+  72% { opacity: 0; transform: scale(1.8); }
+  100% { opacity: 0; transform: scale(0.2); }
+}
+
+@media (max-width: 420px) {
+  .announce--logo { min-height: 38px; padding: 7px 10px; }
+  .announce__logo { font-size: clamp(0.74rem, 4.2vw, 0.98rem); letter-spacing: 0.03em; }
+}
+@media (max-width: 360px) {
+  .announce__logo { font-size: 0.72rem; letter-spacing: 0.02em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digit, .digit-spark {
+    animation: none !important;
+    transition: none !important;
+  }
+  .digit { transform: none !important; filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55)) drop-shadow(0 0 14px rgba(168, 85, 247, 0.35)); }
+  .digit-spark { display: none !important; }
 }
 
 .site-header {
