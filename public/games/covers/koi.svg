@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".4" y2="1"><stop offset="0%" stop-color="#0b1024"/><stop offset="100%" stop-color="#04050a"/></linearGradient>
+    <radialGradient id="moon" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff7ed"/><stop offset="100%" stop-color="#c4b5fd"/></radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b" stop-opacity=".2"/><stop offset="100%" stop-color="#38bdf8" stop-opacity=".15"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g opacity=".5" fill="#fff"><circle cx="120" cy="100" r="2"/><circle cx="340" cy="70" r="1.5"/><circle cx="820" cy="120" r="2"/><circle cx="980" cy="80" r="1.5"/><circle cx="1100" cy="160" r="2"/><circle cx="560" cy="50" r="1.5"/><circle cx="700" cy="150" r="1"/></g>
+  <circle cx="860" cy="180" r="78" fill="url(#moon)" filter="url(#glow)" opacity=".95"/>
+  <circle cx="895" cy="160" r="62" fill="#0b1024"/>
+  <ellipse cx="600" cy="560" rx="520" ry="170" fill="url(#water)" stroke="#6366f1" stroke-opacity=".25"/>
+  <ellipse cx="600" cy="560" rx="420" ry="120" fill="none" stroke="#818cf8" stroke-opacity=".18"/>
+  <path d="M350 540 C420 500, 500 500, 560 540 C500 580, 420 580, 350 540 Z" fill="#fb7185" fill-opacity=".85"/>
+  <path d="M560 540 L610 520 L600 540 L610 560 Z" fill="#fb7185" fill-opacity=".7"/>
+  <circle cx="390" cy="532" r="5" fill="#1f2937"/><circle cx="392" cy="530" r="2" fill="#fff"/>
+  <path d="M700 590 C760 555, 830 555, 880 590 C830 625, 760 625, 700 590 Z" fill="#f9a8d4" fill-opacity=".7"/>
+  <path d="M880 590 L925 572 L915 590 L925 608 Z" fill="#f9a8d4" fill-opacity=".6"/>
+  <circle cx="735" cy="583" r="4.5" fill="#1f2937"/><circle cx="737" cy="581" r="1.8" fill="#fff"/>
+  <text x="600" y="360" text-anchor="middle" font-family="Georgia,serif" font-size="92" fill="#f5f3ff" font-style="italic">Koi de Medianoche</text>
+  <text x="600" y="415" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#c4b5fd" letter-spacing="12">AVENTURA CONTEMPLATIVA</text>
+</svg>

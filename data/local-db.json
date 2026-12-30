@@ -1,0 +1,253 @@
+{
+  "users": [
+    {
+      "id": "usr_admin_owner",
+      "email": "admin@xgaminguniverse111.local",
+      "password_hash": "c73380b63cc86857429c1c7452f89b3f:88dc68f947827e13f0e97f5834a198e69f909ee52f4b890d33619317f6e168c4dfa095e0eeb36d4c7f6ea88201562ff4fb236b825f9d67058bd00b009e5e8f09",
+      "display_name": "CASIMIRO",
+      "avatar_url": "",
+      "bio": "Propietario y creador de XGamingUniverse111.",
+      "role": "admin",
+      "status": "active",
+      "created_at": "2026-12-30T03:11:00.362Z"
+    },
+    {
+      "id": "usr_0113c9a60481a580",
+      "email": "test@xgu.test",
+      "password_hash": "d5429594c86ed99dd8ab8a80241b512b:97437eb6ff6a425234c8407507aa53b5fd0d33ac5fda7d8fb2c6f36dbad0e1246af401473afcb5a28216fe95c19695f062a8f2b8c70b17a9536c1087776fb42c",
+      "display_name": "Tester",
+      "avatar_url": "",
+      "bio": "",
+      "role": "user",
+      "status": "active",
+      "created_at": "2026-12-30T03:24:00.350Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "615b2be68f2f0fb687a6c9eb36b9b41e9673295ed8333bb2",
+      "user_id": "usr_0113c9a60481a580",
+      "created_at": "2026-12-30T03:24:00.350Z"
+    },
+    {
+      "token": "b4a1bdd49359fb96c414409ab7312e9e130f8886d5fcb005",
+      "user_id": "usr_admin_owner",
+      "created_at": "2026-12-30T03:24:01.301Z"
+    },
+    {
+      "token": "25d3019a11c62e28bdecb4ad8729921611aad5a554a8305c",
+      "user_id": "usr_admin_owner",
+      "created_at": "2026-12-30T03:29:14.761Z"
+    },
+    {
+      "token": "a19cde3e2fd52815589eb1c6ec25e53ad16400de5bc465ca",
+      "user_id": "usr_admin_owner",
+      "created_at": "2026-12-30T03:29:57.347Z"
+    },
+    {
+      "token": "44df62eadb3ff2944d19a743093037f2dd4b4e330cdc3cf4",
+      "user_id": "usr_admin_owner",
+      "created_at": "2026-12-30T03:31:23.252Z"
+    },
+    {
+      "token": "d1a3670c7ddb64c7c57bcfe742fe93f2d6d2dcfcfa0ba13f",
+      "user_id": "usr_admin_owner",
+      "created_at": "2026-12-30T03:32:16.627Z"
+    },
+    {
+      "token": "e7d234c2cacac1ec32724afbec8dec07bc43bf1317b2361f",
+      "user_id": "usr_admin_owner",
+      "created_at": "2026-12-30T03:35:25.954Z"
+    },
+    {
+      "token": "9699f6c128d89a2cbee2c5d069f746541db90c446dbe6994",
+      "user_id": "usr_admin_owner",
+      "created_at": "2026-12-30T03:38:54.763Z"
+    }
+  ],
+  "games": [
+    {
+      "id": "game-koi",
+      "title": "Koi de Medianoche",
+      "slug": "koi-de-medianoche",
+      "shortDescription": "Aventura contemplativa bajo la luna. Explora, cuida tu estanque y descubre la calma en un mundo nocturno.",
+      "description": "Koi de Medianoche es una experiencia contemplativa ambientada en un estanque nocturno. El jugador explora un espacio tranquilo, interactúa con el entorno y descubre una atmósfera pensada para relajarse. Esta versión web jugable se incluye dentro del portal de XGamingUniverse111.",
+      "cover": "/games/covers/koi.svg",
+      "gallery": [],
+      "version": "1.0.0-web",
+      "status": "Jugable",
+      "platforms": [
+        "Web",
+        "PC"
+      ],
+      "tags": [
+        "Aventura",
+        "Relajante",
+        "Indie"
+      ],
+      "playUrl": "/juegos/koi-de-medianoche/remaster/index.html",
+      "downloadUrl": "",
+      "featured": true,
+      "visible": true,
+      "created_at": "2026-12-30T03:11:00.362Z",
+      "updated_at": "2026-12-30T03:11:00.362Z"
+    },
+    {
+      "id": "game-nova",
+      "title": "Project Nova",
+      "slug": "project-nova",
+      "shortDescription": "Acción espacial en desarrollo. Pilota, combate y sobrevive en el borde de la galaxia.",
+      "description": "Project Nova es un proyecto de acción espacial en desarrollo dentro del universo XGamingUniverse111. La ficha pública mostrará avances, capturas y descargas cuando exista una build funcional.",
+      "cover": "/games/covers/nova.svg",
+      "gallery": [],
+      "version": "Pre-alpha",
+      "status": "En desarrollo",
+      "platforms": [
+        "PC"
+      ],
+      "tags": [
+        "Acción",
+        "Espacial",
+        "Sci-fi"
+      ],
+      "playUrl": "",
+      "downloadUrl": "",
+      "featured": true,
+      "visible": true,
+      "created_at": "2026-12-30T03:11:00.362Z",
+      "updated_at": "2026-12-30T03:11:00.362Z"
+    },
+    {
+      "id": "game-rift",
+      "title": "Neon Rift",
+      "slug": "neon-rift",
+      "shortDescription": "Carreras y reflejos en un mundo de neón. Velocidad, riesgo y estilo futurista.",
+      "description": "Neon Rift es un concepto de juego de velocidad futurista con estética neón. La página sirve como ficha oficial para novedades, estado del desarrollo y futuras versiones jugables.",
+      "cover": "/games/covers/rift.svg",
+      "gallery": [],
+      "version": "Concepto",
+      "status": "En desarrollo",
+      "platforms": [
+        "PC",
+        "Web"
+      ],
+      "tags": [
+        "Arcade",
+        "Carreras",
+        "Neón"
+      ],
+      "playUrl": "",
+      "downloadUrl": "",
+      "featured": false,
+      "visible": true,
+      "created_at": "2026-12-30T03:11:00.362Z",
+      "updated_at": "2026-12-30T03:11:00.362Z"
+    },
+    {
+      "id": "game-echo",
+      "title": "Echo Shift",
+      "slug": "echo-shift",
+      "shortDescription": "Puzles y atmósfera. Manipula ecos del tiempo para abrir caminos imposibles.",
+      "description": "Echo Shift es una propuesta de puzles atmosféricos donde el jugador manipula ecos y cambios del entorno para resolver desafíos. Su ficha pública centralizará noticias y versiones cuando estén disponibles.",
+      "cover": "/games/covers/echo.svg",
+      "gallery": [],
+      "version": "Concepto",
+      "status": "En desarrollo",
+      "platforms": [
+        "PC"
+      ],
+      "tags": [
+        "Puzzle",
+        "Aventura",
+        "Atmosférico"
+      ],
+      "playUrl": "",
+      "downloadUrl": "",
+      "featured": false,
+      "visible": true,
+      "created_at": "2026-12-30T03:11:00.362Z",
+      "updated_at": "2026-12-30T03:11:00.362Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "news-1",
+      "title": "XGamingUniverse111 abre su portal oficial",
+      "excerpt": "El universo XGamingUniverse111 ya tiene un hogar para videojuegos, novedades y comunidad.",
+      "body": "Estamos construyendo el portal oficial de XGamingUniverse111. Aquí se publicarán avances, versiones jugables, noticias y enlaces oficiales de la comunidad. Koi de Medianoche ya está disponible en su ficha como experiencia web jugable.",
+      "tag": "Lanzamiento",
+      "image": "",
+      "published": true,
+      "published_at": "2026-12-30T03:11:00.362Z",
+      "created_at": "2026-12-30T03:11:00.362Z"
+    },
+    {
+      "id": "news-2",
+      "title": "Koi de Medianoche llega al portal",
+      "excerpt": "La primera experiencia jugable ya puede abrirse desde la biblioteca de videojuegos.",
+      "body": "Koi de Medianoche se integra como la primera ficha jugable del portal. Desde su página puedes abrir la versión web disponible mientras preparamos más novedades y proyectos.",
+      "tag": "Videojuego",
+      "image": "",
+      "published": true,
+      "published_at": "2026-12-30T03:11:00.362Z",
+      "created_at": "2026-12-30T03:11:00.362Z"
+    },
+    {
+      "id": "news-3",
+      "title": "Project Nova entra en preparación",
+      "excerpt": "El próximo proyecto espacial del universo XGU comienza a tomar forma.",
+      "body": "Project Nova ya tiene su ficha oficial dentro del portal. Próximamente compartiremos capturas, avances de desarrollo y detalles de su primera versión.",
+      "tag": "Desarrollo",
+      "image": "",
+      "published": true,
+      "published_at": "2026-12-30T03:11:00.362Z",
+      "created_at": "2026-12-30T03:11:00.362Z"
+    }
+  ],
+  "socialLinks": {
+    "youtube": "https://youtube.com/@xgu111",
+    "facebook": "",
+    "tiktok": "",
+    "instagram": "",
+    "discord": "",
+    "x": ""
+  },
+  "settings": {
+    "siteName": "XGamingUniverse111",
+    "tagline": "Portal oficial de videojuegos, comunidad y novedades.",
+    "heroTitle": "El universo donde nacen tus juegos.",
+    "heroSubtitle": "Explora videojuegos, sigue novedades y únete a la comunidad de XGamingUniverse111.",
+    "contactEmail": "",
+    "updated_at": "2026-12-30T03:24:01.783Z"
+  },
+  "comments": [
+    {
+      "id": "cmt_d38c6d9ee94c05dd",
+      "game_id": "game-koi",
+      "user_id": "usr_0113c9a60481a580",
+      "text": "Hola desde prueba",
+      "visible": true,
+      "created_at": "2026-12-30T03:24:00.660Z"
+    }
+  ],
+  "ratings": [
+    {
+      "id": "rat_cb6f5a454168600d",
+      "game_id": "game-koi",
+      "user_id": "usr_0113c9a60481a580",
+      "value": 5,
+      "created_at": "2026-12-30T03:24:00.838Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub_6c9c4195571fde0b",
+      "user_id": "usr_0113c9a60481a580",
+      "title": "Mi juego",
+      "description": "Desc",
+      "contact": "yo@test",
+      "status": "pending",
+      "created_at": "2026-12-30T03:24:01.004Z"
+    }
+  ]
+}

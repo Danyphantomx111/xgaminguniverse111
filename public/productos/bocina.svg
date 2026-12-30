@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Bocina de ejemplo">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0abfc"/>
+      <stop offset=".25" stop-color="#a855f7"/>
+      <stop offset=".55" stop-color="#4c1d95"/>
+      <stop offset=".8" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#120b22"/>
+      <stop offset=".5" stop-color="#3b1d63"/>
+      <stop offset="1" stop-color="#0b0714"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1747"/>
+      <stop offset=".52" stop-color="#0c0917"/>
+      <stop offset="1" stop-color="#2c123f"/>
+    </linearGradient>
+    <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="4.2" fill="#08060f" opacity=".88"/>
+      <circle cx="11" cy="8.5" r="1.3" fill="#e9d5ff" opacity=".22"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="48%" r="50%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#ec4899" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <ellipse cx="400" cy="405" rx="320" ry="300" fill="url(#glow)" filter="url(#blur)"/>
+  <ellipse cx="400" cy="672" rx="190" ry="28" fill="#000" opacity=".55" filter="url(#blur)"/>
+  <rect x="202" y="228" width="396" height="400" rx="88" fill="url(#side)"/>
+  <rect x="188" y="212" width="424" height="408" rx="92" fill="url(#body)"/>
+  <rect x="206" y="230" width="388" height="372" rx="74" fill="url(#side)"/>
+  <rect x="232" y="260" width="336" height="312" rx="58" fill="url(#mesh)"/>
+  <rect x="232" y="260" width="336" height="312" rx="58" fill="none" stroke="#f5d0fe" stroke-opacity=".28" stroke-width="4"/>
+  <ellipse cx="400" cy="228" rx="202" ry="52" fill="url(#top)"/>
+  <ellipse cx="400" cy="224" rx="174" ry="38" fill="#0b0814" opacity=".72"/>
+  <rect x="286" y="204" width="52" height="20" rx="10" fill="#c084fc" opacity=".82"/>
+  <rect x="352" y="200" width="96" height="28" rx="14" fill="#1b112c" stroke="#a855f7" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="474" cy="214" r="10" fill="#f0abfc"/>
+  <circle cx="500" cy="214" r="10" fill="#38bdf8" opacity=".85"/>
+  <path d="M218 510H606" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+  <path d="M254 590H570" stroke="url(#body)" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+  <ellipse cx="400" cy="628" rx="170" ry="28" fill="#ec4899" opacity=".26" filter="url(#soft)"/>
+  <rect x="560" y="314" width="16" height="140" rx="8" fill="url(#body)" opacity=".7"/>
+</svg>

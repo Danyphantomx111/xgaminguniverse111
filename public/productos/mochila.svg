@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Mochila de ejemplo">
+  <defs>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0abfc"/>
+      <stop offset=".22" stop-color="#a855f7"/>
+      <stop offset=".55" stop-color="#4c1d95"/>
+      <stop offset=".8" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a245c"/>
+      <stop offset=".45" stop-color="#181027"/>
+      <stop offset="1" stop-color="#08060f"/>
+    </linearGradient>
+    <linearGradient id="pocket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c1b47"/>
+      <stop offset="1" stop-color="#110b1f"/>
+    </linearGradient>
+    <linearGradient id="zip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0abfc"/>
+      <stop offset=".5" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#ec4899" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <ellipse cx="400" cy="410" rx="330" ry="315" fill="url(#glow)" filter="url(#blur)"/>
+  <ellipse cx="400" cy="690" rx="220" ry="30" fill="#000" opacity=".55" filter="url(#blur)"/>
+  <path d="M318 206C318 118 482 118 482 206" fill="none" stroke="url(#zip)" stroke-width="30" stroke-linecap="round" opacity=".9"/>
+  <path d="M334 206C334 146 466 146 466 206" fill="none" stroke="#0a0714" stroke-width="12" stroke-linecap="round"/>
+  <path d="M238 276C238 218 294 190 400 190C506 190 562 218 562 276L566 606C568 654 534 678 482 678H318C266 678 232 654 234 606L238 276Z" fill="url(#fabric)"/>
+  <path d="M256 286C256 232 306 210 400 210C494 210 544 232 544 286L548 600C550 642 520 660 474 660H326C280 660 250 642 252 600L256 286Z" fill="url(#body)"/>
+  <path d="M256 322C312 360 488 360 544 322" fill="none" stroke="url(#zip)" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+  <circle cx="268" cy="326" r="9" fill="#f0abfc"/>
+  <rect x="296" y="432" width="208" height="172" rx="46" fill="url(#pocket)" stroke="#c084fc" stroke-opacity=".3" stroke-width="4"/>
+  <path d="M320 482H480" stroke="url(#zip)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+  <circle cx="326" cy="482" r="8" fill="#38bdf8"/>
+  <rect x="362" y="536" width="76" height="22" rx="11" fill="#0b0814" stroke="#a855f7" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M276 270C292 244 334 232 400 232" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="9" stroke-linecap="round"/>
+  <path d="M566 520C600 508 618 486 616 458" fill="none" stroke="url(#fabric)" stroke-width="22" stroke-linecap="round" opacity=".85"/>
+  <path d="M566 520C590 512 604 498 606 480" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="400" cy="666" rx="190" ry="26" fill="#d946ef" opacity=".2" filter="url(#soft)"/>
+</svg>

@@ -1,0 +1,19 @@
+# Despliegue — XGamingUniverse111 Tienda
+
+Proyecto Vite/React independiente. **No publicado todavía.**
+
+## Build local
+
+```bash
+npm install
+npm run dev       # desarrollo
+npm run build     # genera dist/
+npm run preview   # sirve dist en http://127.0.0.1:4188
+```
+
+## Hosting estático (cuando se autorice)
+
+- Directorio de publicación: `dist/`
+- Regla SPA incluida en `public/_redirects` (`/* /index.html 200`) para Netlify.
+- Para otros proveedores, configurar fallback de todas las rutas a `/index.html` con estado 200.
+- No requiere variables de entorno en esta primera versión local.
