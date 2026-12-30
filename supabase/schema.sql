@@ -175,3 +175,54 @@ create policy "admin manage profiles" on public.profiles for all using (public.i
 
 -- Bootstrap (ejecutar manualmente DESPUÉS de registrar el correo del propietario):
 -- update public.profiles set role = 'admin' where email = 'TU_CORREO_REAL@ejemplo.com';
+
+-- =========================
+-- FIXES DE SEGURIDAD EXTRA
+-- =========================
+
+-- Evitar que un usuario cambie su role/status/email
+create or replace function public.protect_profile_fields()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() = new.id and not public.is_admin() then
+    new.role := old.role;
+    new.status := old.status;
+    new.email := old.email;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_protect_profile_fields on public.profiles;
+create trigger trg_protect_profile_fields
+before update on public.profiles
+for each row execute procedure public.protect_profile_fields();
+
+-- Forzar solicitudes nuevas como "pending"
+create or replace function public.force_pending_submission()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  new.status := 'pending';
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_force_pending_submission on public.submissions;
+create trigger trg_force_pending_submission
+before insert on public.submissions
+for each row execute procedure public.force_pending_submission();
+
+-- Vista pública segura (si ya existe public.public_profiles con SECURITY DEFINER)
+create or replace view public.public_profiles
+with (security_invoker = true) as
+select id, display_name, avatar_url, role, created_at
+from public.profiles;
+
+grant select on public.public_profiles to anon, authenticated;
