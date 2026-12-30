@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import * as api from '../lib/backend'
+import { fallbackData } from '../data/fallback'
 
 const StoreContext = createContext(null)
 
@@ -37,13 +38,15 @@ export function StoreProvider({ children }) {
     if (!silent) setLoading(true)
     try {
       const data = await api.getPublicState()
-      setState((prev) => ({ ...prev, ...data }))
+      const hasGames = Array.isArray(data.games) && data.games.length > 0
+      setState((prev) => ({ ...prev, ...(hasGames ? data : { ...fallbackData, ...data, games: fallbackData.games, news: (data.news && data.news.length ? data.news : fallbackData.news), socialLinks: (data.socialLinks && Object.keys(data.socialLinks).length ? data.socialLinks : fallbackData.socialLinks), settings: (data.settings && Object.keys(data.settings).length ? data.settings : fallbackData.settings) }) }))
     } catch (err) {
-      notify(err.message || 'No se pudo cargar el portal.', 'error')
+      setState((prev) => ({ ...prev, ...fallbackData }))
+      console.warn('Portal fallback:', err?.message || err)
     } finally {
       if (!silent) setLoading(false)
     }
-  }, [notify])
+  }, [])
 
   const refreshSession = useCallback(async () => {
     try {

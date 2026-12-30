@@ -17,9 +17,11 @@ export function slugify(value) {
 
 export function resolveAsset(value) {
   const raw = String(value || '').trim()
-  if (!raw) return '/games/covers/placeholder.svg'
+  if (!raw) return `${import.meta.env.BASE_URL}games/covers/placeholder.svg`
   if (/^(https?:)?\/\//i.test(raw) || raw.startsWith('data:') || raw.startsWith('blob:')) return raw
-  return raw.startsWith('/') ? raw : `/${raw}`
+  const base = import.meta.env.BASE_URL || '/'
+  const clean = raw.startsWith('/') ? raw.slice(1) : raw
+  return `${base}${clean}`
 }
 
 export function cn(...values) {

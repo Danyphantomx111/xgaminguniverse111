@@ -64,7 +64,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <StoreProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <div className="app">
           <a className="skip-link" href="#contenido">Saltar al contenido</a>

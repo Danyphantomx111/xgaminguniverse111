@@ -280,7 +280,10 @@ function localApiPlugin() {
   }
 }
 
+const base = process.env.GITHUB_PAGES === 'true' ? '/xgaminguniverse111/' : '/'
+
 export default defineConfig({
+  base,
   plugins: [react(), localApiPlugin()],
   server: { host: '127.0.0.1', port: 4173 },
   preview: { host: '127.0.0.1', port: 4188, strictPort: true },

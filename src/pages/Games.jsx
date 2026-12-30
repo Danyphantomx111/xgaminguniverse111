@@ -77,8 +77,8 @@ export default function Games() {
                     <div className="product-card__footer">
                       <span className="meta-pill">v{game.version || '—'}</span>
                       <div className="card-actions">
-                        {game.playUrl && <a className="btn btn--primary btn--sm" href={game.playUrl} target="_blank" rel="noopener noreferrer"><Icon name="play" size={14} /> Jugar</a>}
-                        {game.downloadUrl && <a className="btn btn--ghost btn--sm" href={game.downloadUrl} target="_blank" rel="noopener noreferrer"><Icon name="download" size={14} /> Descargar</a>}
+                        {game.playUrl && <a className="btn btn--primary btn--sm" href={resolveAsset(game.playUrl)} target="_blank" rel="noopener noreferrer"><Icon name="play" size={14} /> Jugar</a>}
+                        {game.downloadUrl && <a className="btn btn--ghost btn--sm" href={resolveAsset(game.downloadUrl)} target="_blank" rel="noopener noreferrer"><Icon name="download" size={14} /> Descargar</a>}
                         {!game.playUrl && !game.downloadUrl && <Link className="btn btn--ghost btn--sm" to={`/juegos/${game.slug}`}>Ver ficha</Link>}
                       </div>
                     </div>

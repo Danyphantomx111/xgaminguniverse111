@@ -13,7 +13,7 @@ const dimensions = [
     title: 'EXTREME',
     subtitle: 'THE FUTURE OF GAMING',
     text: 'Tecnología futurista, naves y mundos digitales. El punto de partida donde la velocidad, la visión y la innovación definen el futuro de XGaming.',
-    image: '/worlds/extreme.svg',
+    image: `${import.meta.env.BASE_URL}worlds/extreme.svg`,
     accent: 'violet',
   },
   {
@@ -22,7 +22,7 @@ const dimensions = [
     title: 'ENTER THE NEXUS',
     subtitle: 'PORTAL DIMENSIONAL',
     text: 'Un portal luminoso que conecta realidades. Energía, partículas y profundidad para cruzar al centro del universo XGU.',
-    image: '/worlds/nexus.svg',
+    image: `${import.meta.env.BASE_URL}worlds/nexus.svg`,
     accent: 'magenta',
   },
   {
@@ -31,7 +31,7 @@ const dimensions = [
     title: 'DIVE INTO NEON VERSE',
     subtitle: 'CYBERPUNK WORLD',
     text: 'Ciudades futuristas, neón y arquitectura tecnológica. Una dimensión donde el pulso digital ilumina cada esquina.',
-    image: '/worlds/neonverse.svg',
+    image: `${import.meta.env.BASE_URL}worlds/neonverse.svg`,
     accent: 'cyan',
   },
   {
@@ -40,7 +40,7 @@ const dimensions = [
     title: 'CYBER NEXUS PORTAL',
     subtitle: 'DIMENSIÓN TECNOLÓGICA',
     text: 'Hologramas, circuitos e inteligencia artificial. La interfaz viva que sostiene la conexión entre mundos y jugadores.',
-    image: '/worlds/cybernexus.svg',
+    image: `${import.meta.env.BASE_URL}worlds/cybernexus.svg`,
     accent: 'blue',
   },
   {
@@ -49,7 +49,7 @@ const dimensions = [
     title: 'RISE OF CRYSTAL',
     subtitle: 'UNIVERSO FANTÁSTICO',
     text: 'Montañas cristalinas, energía brillante y paisajes extraordinarios. Un reino donde la fantasía y el poder se elevan.',
-    image: '/worlds/crystal.svg',
+    image: `${import.meta.env.BASE_URL}worlds/crystal.svg`,
     accent: 'pink',
   },
 ]
@@ -75,7 +75,7 @@ export default function Home() {
       <section className="cine-hero" aria-label="Portada XGamingUniverse111">
         <GroundView className="cine-hero__bg-wrap">
           <div className="cine-hero__bg" aria-hidden="true">
-            <img className="cine-hero__space" src="/referencias/universo-espacial-concepto.jpg" alt="" loading="eager" fetchpriority="high" />
+            <img className="cine-hero__space" src={`${import.meta.env.BASE_URL}referencias/universo-espacial-concepto.jpg`} alt="" loading="eager" fetchpriority="high" />
             <div className="cine-hero__overlay" />
             <div className="cine-hero__nebula cine-hero__nebula--a" />
             <div className="cine-hero__nebula cine-hero__nebula--b" />
@@ -118,7 +118,7 @@ export default function Home() {
               <div className="portal-frame__ring portal-frame__ring--mid" aria-hidden="true" />
               <div className="portal-frame__ring portal-frame__ring--inner" aria-hidden="true" />
               <div className="portal-frame__core">
-                <img src="/worlds/nexus.svg" alt="Portal dimensional Enter The Nexus" loading="eager" />
+                <img src={`${import.meta.env.BASE_URL}worlds/nexus.svg`} alt="Portal dimensional Enter The Nexus" loading="eager" />
                 <div className="portal-frame__label">
                   <span>ENTER THE NEXUS</span>
                   <strong>PORTAL ACTIVO</strong>
@@ -267,7 +267,7 @@ function GameCard({ game, delay = 0 }) {
           <div className="product-card__footer">
             <span className="meta-pill">v{game.version || '—'}</span>
             <div className="card-actions">
-              {game.playUrl && <a className="btn btn--primary btn--sm" href={game.playUrl} target="_blank" rel="noopener noreferrer"><Icon name="play" size={14} /> Jugar</a>}
+              {game.playUrl && <a className="btn btn--primary btn--sm" href={resolveAsset(game.playUrl)} target="_blank" rel="noopener noreferrer"><Icon name="play" size={14} /> Jugar</a>}
               <Link className="btn btn--ghost btn--sm" to={`/juegos/${game.slug}`}>Ver</Link>
             </div>
           </div>

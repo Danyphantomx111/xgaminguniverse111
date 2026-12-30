@@ -68,12 +68,12 @@ export default function GameDetail() {
 
             <div className="hero__actions">
               {game.playUrl ? (
-                <a className="btn btn--primary" href={game.playUrl} target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} /> Jugar</a>
+                <a className="btn btn--primary" href={resolveAsset(game.playUrl)} target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} /> Jugar</a>
               ) : (
                 <button className="btn btn--ghost" disabled title="No hay versión jugable disponible todavía">Jugar (no disponible)</button>
               )}
               {game.downloadUrl ? (
-                <a className="btn btn--glow" href={game.downloadUrl} target="_blank" rel="noopener noreferrer"><Icon name="download" size={16} /> Descargar</a>
+                <a className="btn btn--glow" href={resolveAsset(game.downloadUrl)} target="_blank" rel="noopener noreferrer"><Icon name="download" size={16} /> Descargar</a>
               ) : (
                 <button className="btn btn--ghost" disabled title="No hay descarga disponible todavía">Descargar (no disponible)</button>
               )}
