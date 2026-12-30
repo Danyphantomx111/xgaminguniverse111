@@ -8,7 +8,7 @@ import Icon from '../components/Icon'
 
 export default function Games() {
   usePageTitle('Videojuegos')
-  const { games } = useStore()
+  const { games, user } = useStore()
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('all')
   const [tag, setTag] = useState('all')
@@ -78,7 +78,7 @@ export default function Games() {
                       <span className="meta-pill">v{game.version || '—'}</span>
                       <div className="card-actions">
                         {game.playUrl && <a className="btn btn--primary btn--sm" href={resolveAsset(game.playUrl)} target="_blank" rel="noopener noreferrer"><Icon name="play" size={14} /> Jugar</a>}
-                        {game.downloadUrl && <a className="btn btn--ghost btn--sm" href={resolveAsset(game.downloadUrl)} target="_blank" rel="noopener noreferrer"><Icon name="download" size={14} /> Descargar</a>}
+                        {game.downloadUrl && (user ? <a className="btn btn--ghost btn--sm" href={resolveAsset(game.downloadUrl)} target="_blank" rel="noopener noreferrer"><Icon name="download" size={14} /> Descargar</a> : <Link className="btn btn--ghost btn--sm" to="/acceso"><Icon name="lock" size={14} /> Descargar</Link>)}
                         {!game.playUrl && !game.downloadUrl && <Link className="btn btn--ghost btn--sm" to={`/juegos/${game.slug}`}>Ver ficha</Link>}
                       </div>
                     </div>

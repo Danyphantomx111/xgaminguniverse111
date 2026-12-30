@@ -73,7 +73,11 @@ export default function GameDetail() {
                 <button className="btn btn--ghost" disabled title="No hay versión jugable disponible todavía">Jugar (no disponible)</button>
               )}
               {game.downloadUrl ? (
-                <a className="btn btn--glow" href={resolveAsset(game.downloadUrl)} target="_blank" rel="noopener noreferrer"><Icon name="download" size={16} /> Descargar</a>
+                user ? (
+                  <a className="btn btn--glow" href={resolveAsset(game.downloadUrl)} target="_blank" rel="noopener noreferrer"><Icon name="download" size={16} /> Descargar</a>
+                ) : (
+                  <Link className="btn btn--glow" to="/acceso"><Icon name="lock" size={16} /> Inicia sesión para descargar</Link>
+                )
               ) : (
                 <button className="btn btn--ghost" disabled title="No hay descarga disponible todavía">Descargar (no disponible)</button>
               )}
