@@ -139,38 +139,59 @@ alter table public.social_links enable row level security;
 alter table public.site_settings enable row level security;
 
 -- Lectura pública
+drop policy if exists "public read profiles" on public.profiles;
 create policy "public read profiles" on public.profiles for select using (true);
+drop policy if exists "public read games" on public.games;
 create policy "public read games" on public.games for select using (visible = true or public.is_admin());
+drop policy if exists "public read news" on public.news;
 create policy "public read news" on public.news for select using (published = true or public.is_admin());
+drop policy if exists "public read visible comments" on public.comments;
 create policy "public read visible comments" on public.comments for select using (visible = true or public.is_admin());
+drop policy if exists "public read ratings" on public.ratings;
 create policy "public read ratings" on public.ratings for select using (true);
+drop policy if exists "public read social links" on public.social_links;
 create policy "public read social links" on public.social_links for select using (true);
+drop policy if exists "public read settings" on public.site_settings;
 create policy "public read settings" on public.site_settings for select using (true);
 
 -- Perfiles: usuario actualiza el suyo (no role/status)
+drop policy if exists "user update own profile" on public.profiles;
 create policy "user update own profile" on public.profiles for update
   using (auth.uid() = id) with check (auth.uid() = id);
 
 -- Comentarios: usuario autenticado crea; admin modera
+drop policy if exists "auth insert comment" on public.comments;
 create policy "auth insert comment" on public.comments for insert
   with check (auth.uid() = user_id);
+drop policy if exists "admin update comment" on public.comments;
 create policy "admin update comment" on public.comments for update using (public.is_admin());
+drop policy if exists "admin delete comment" on public.comments;
 create policy "admin delete comment" on public.comments for delete using (public.is_admin());
 
 -- Ratings: usuario autenticado crea/actualiza el suyo
+drop policy if exists "auth insert rating" on public.ratings;
 create policy "auth insert rating" on public.ratings for insert with check (auth.uid() = user_id);
+drop policy if exists "auth update own rating" on public.ratings;
 create policy "auth update own rating" on public.ratings for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 -- Solicitudes: usuario autenticado crea; admin gestiona
+drop policy if exists "auth insert submission" on public.submissions;
 create policy "auth insert submission" on public.submissions for insert with check (auth.uid() = user_id);
+drop policy if exists "owner read own submissions" on public.submissions;
 create policy "owner read own submissions" on public.submissions for select using (auth.uid() = user_id or public.is_admin());
+drop policy if exists "admin update submission" on public.submissions;
 create policy "admin update submission" on public.submissions for update using (public.is_admin());
 
 -- Admin CRUD
+drop policy if exists "admin manage games" on public.games;
 create policy "admin manage games" on public.games for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin manage news" on public.news;
 create policy "admin manage news" on public.news for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin manage social" on public.social_links;
 create policy "admin manage social" on public.social_links for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin manage settings" on public.site_settings;
 create policy "admin manage settings" on public.site_settings for all using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admin manage profiles" on public.profiles;
 create policy "admin manage profiles" on public.profiles for all using (public.is_admin()) with check (public.is_admin());
 
 -- Bootstrap (ejecutar manualmente DESPUÉS de registrar el correo del propietario):
