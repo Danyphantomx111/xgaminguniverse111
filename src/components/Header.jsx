@@ -32,7 +32,15 @@ export default function Header() {
     <header className={cn('site-header', scrolled && 'is-scrolled')}>
       <div className="announce announce--logo" aria-label="XGamingUniverse111">
         <div className="announce__logo" aria-hidden="true">
-          <span className="announce__wordmark">XGamingUniverse</span>
+          <span className="announce__wordmark">
+            <span className="x-wrap">
+              <span className="x-mark">X</span>
+              <span className="x-slash" />
+              <span className="x-trail x-trail--a" />
+              <span className="x-trail x-trail--b" />
+            </span>
+            <span className="announce__rest">GamingUniverse</span>
+          </span>
           <span className="announce__digits">
             <span className="digit-wrap">
               <span className="digit digit--1">1</span>

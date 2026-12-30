@@ -62,12 +62,142 @@
   transform: translateZ(0);
 }
 .announce__wordmark {
+  display: inline-flex;
+  align-items: baseline;
   color: #f2ecff;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.18));
+}
+.announce__rest {
   background: linear-gradient(180deg, #ffffff 0%, #d7c9ff 45%, #aebdff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.18));
+}
+
+/* X animada */
+.x-wrap {
+  position: relative;
+  display: inline-block;
+  perspective: 260px;
+  transform-style: preserve-3d;
+  margin-right: 0.01em;
+}
+.x-mark {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(180deg, #ffffff 0%, #d9ccff 35%, #9ad8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform-origin: 50% 55%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  will-change: transform, filter;
+  animation: xSpin 9s cubic-bezier(0.22, 0.8, 0.2, 1) infinite;
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.25));
+}
+
+/* Destello diagonal (corte de energía) */
+.x-slash {
+  position: absolute;
+  left: 50%;
+  top: -15%;
+  width: 0.16em;
+  height: 140%;
+  margin-left: -0.08em;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.0) 10%,
+    rgba(139, 92, 246, 0.95) 30%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(56, 189, 248, 0.95) 70%,
+    rgba(139, 92, 246, 0.0) 90%,
+    transparent 100%);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.8), 0 0 20px rgba(56, 189, 248, 0.45);
+  opacity: 0;
+  transform: rotate(28deg) translateX(-120%) scaleY(0.7);
+  mix-blend-mode: screen;
+  animation: xSlash 9s ease-out infinite;
+}
+
+/* Estelas luminosas sobre diagonales de la X */
+.x-trail {
+  position: absolute;
+  left: 10%;
+  top: 18%;
+  width: 82%;
+  height: 0.11em;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.0) 15%,
+    rgba(167, 139, 250, 0.95) 45%,
+    rgba(56, 189, 248, 1) 55%,
+    rgba(56, 189, 248, 0.0) 85%,
+    transparent 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.75), 0 0 16px rgba(168, 85, 247, 0.45);
+}
+.x-trail--a {
+  transform: rotate(38deg) scaleX(0.2);
+  transform-origin: 20% 50%;
+  animation: xTrailA 9s ease-out infinite;
+}
+.x-trail--b {
+  transform: rotate(-38deg) scaleX(0.2);
+  transform-origin: 80% 50%;
+  animation: xTrailB 9s ease-out infinite;
+}
+
+@keyframes xSpin {
+  0%, 72%, 100% {
+    transform: rotateY(0deg) rotateX(0deg);
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.25));
+  }
+  4% {
+    transform: rotateY(-35deg) rotateX(4deg);
+    filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.55)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+  }
+  10% {
+    transform: rotateY(-360deg) rotateX(0deg);
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.55));
+  }
+  14% {
+    transform: rotateY(-360deg) rotateX(0deg);
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.35));
+  }
+  15% {
+    transform: rotateY(-360deg) rotateX(0deg);
+  }
+  /* normaliza a 0deg equivalente visualmente */
+  15.1%, 71.9% {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+}
+
+@keyframes xSlash {
+  0%, 6% { opacity: 0; transform: rotate(28deg) translateX(-130%) scaleY(0.7); }
+  9% { opacity: 0.95; transform: rotate(28deg) translateX(0%) scaleY(1); }
+  14% { opacity: 0; transform: rotate(28deg) translateX(140%) scaleY(0.8); }
+  100% { opacity: 0; transform: rotate(28deg) translateX(140%) scaleY(0.8); }
+}
+
+@keyframes xTrailA {
+  0%, 7% { opacity: 0; transform: rotate(38deg) scaleX(0.15); }
+  10% { opacity: 0.9; transform: rotate(38deg) scaleX(0.6); }
+  16% { opacity: 0; transform: rotate(38deg) scaleX(1.05); }
+  100% { opacity: 0; transform: rotate(38deg) scaleX(1.05); }
+}
+@keyframes xTrailB {
+  0%, 8% { opacity: 0; transform: rotate(-38deg) scaleX(0.15); }
+  11% { opacity: 0.9; transform: rotate(-38deg) scaleX(0.6); }
+  17% { opacity: 0; transform: rotate(-38deg) scaleX(1.05); }
+  100% { opacity: 0; transform: rotate(-38deg) scaleX(1.05); }
 }
 .announce__digits {
   display: inline-flex;
@@ -156,12 +286,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .digit, .digit-spark {
+  .digit, .digit-spark, .x-mark, .x-slash, .x-trail {
     animation: none !important;
     transition: none !important;
   }
-  .digit { transform: none !important; filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55)) drop-shadow(0 0 14px rgba(168, 85, 247, 0.35)); }
-  .digit-spark { display: none !important; }
+  .digit, .x-mark { transform: none !important; }
+  .digit { filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.55)) drop-shadow(0 0 14px rgba(168, 85, 247, 0.35)); }
+  .digit-spark, .x-slash, .x-trail { display: none !important; }
 }
 
 .site-header {
