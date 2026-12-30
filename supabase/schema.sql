@@ -220,7 +220,8 @@ before insert on public.submissions
 for each row execute procedure public.force_pending_submission();
 
 -- Vista pública segura (si ya existe public.public_profiles con SECURITY DEFINER)
-create or replace view public.public_profiles
+drop view if exists public.public_profiles;
+create view public.public_profiles
 with (security_invoker = true) as
 select id, display_name, avatar_url, role, created_at
 from public.profiles;
