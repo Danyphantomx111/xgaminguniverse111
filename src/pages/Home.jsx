@@ -4,6 +4,7 @@ import { usePageTitle } from '../lib/usePageTitle'
 import { resolveAsset, statusTone } from '../lib/format'
 import Reveal from '../components/Reveal'
 import Icon from '../components/Icon'
+import GroundView from '../components/GroundView'
 
 const dimensions = [
   {
@@ -72,19 +73,23 @@ export default function Home() {
   return (
     <>
       <section className="cine-hero" aria-label="Portada XGamingUniverse111">
-        <div className="cine-hero__bg" aria-hidden="true">
-          <img className="cine-hero__space" src="/referencias/universo-espacial-concepto.jpg" alt="" loading="eager" fetchpriority="high" />
-          <div className="cine-hero__overlay" />
-          <div className="cine-hero__nebula cine-hero__nebula--a" />
-          <div className="cine-hero__nebula cine-hero__nebula--b" />
-          <div className="cine-hero__nebula cine-hero__nebula--c" />
-          <div className="cine-hero__stars" />
-          <div className="cine-hero__stars cine-hero__stars--b" />
-          <div className="cine-hero__portal" />
-          <div className="cine-hero__planet cine-hero__planet--a" />
-          <div className="cine-hero__planet cine-hero__planet--b" />
-          <div className="cine-hero__gridfloor" />
-        </div>
+        <GroundView className="cine-hero__bg-wrap">
+          <div className="cine-hero__bg" aria-hidden="true">
+            <img className="cine-hero__space" src="/referencias/universo-espacial-concepto.jpg" alt="" loading="eager" fetchpriority="high" />
+            <div className="cine-hero__overlay" />
+            <div className="cine-hero__nebula cine-hero__nebula--a" />
+            <div className="cine-hero__nebula cine-hero__nebula--b" />
+            <div className="cine-hero__nebula cine-hero__nebula--c" />
+            <div className="cine-hero__stars" />
+            <div className="cine-hero__stars cine-hero__stars--b" />
+            <div className="cine-hero__portal" />
+            <div className="cine-hero__planet cine-hero__planet--a" />
+            <div className="cine-hero__planet cine-hero__planet--b" />
+            <div className="cine-hero__gridfloor" />
+            <div className="cine-hero__horizon" />
+          </div>
+        </GroundView>
+        <div className="cine-hero__drag-hint" aria-hidden="true"><span className="cine-hero__drag-dot" />Arrastra para girar la cámara</div>
 
         <div className="container cine-hero__inner">
           <Reveal className="cine-hero__copy">
