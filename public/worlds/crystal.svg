@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0%" stop-color="#1a0533"/><stop offset="35%" stop-color="#1e1245"/><stop offset="100%" stop-color="#05030f"/></linearGradient>
+  <linearGradient id="crystal1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9d5ff" stop-opacity=".9"/><stop offset="50%" stop-color="#a855f7" stop-opacity=".7"/><stop offset="100%" stop-color="#312e81" stop-opacity=".8"/></linearGradient>
+  <linearGradient id="crystal2" x1="0" y1="0" x2=".5" y2="1"><stop offset="0%" stop-color="#bfdbfe" stop-opacity=".9"/><stop offset="50%" stop-color="#818cf8" stop-opacity=".7"/><stop offset="100%" stop-color="#1e1b4b" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="crystal3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fce7f3" stop-opacity=".8"/><stop offset="50%" stop-color="#ec4899" stop-opacity=".5"/><stop offset="100%" stop-color="#4c1d95" stop-opacity=".8"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="big"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="aurora" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#c084fc" stop-opacity=".35"/><stop offset="100%" stop-color="#0000"/></radialGradient>
+</defs>
+<rect width="1200" height="1600" fill="url(#bg)"/>
+<ellipse cx="600" cy="400" rx="700" ry="350" fill="url(#aurora)"/>
+<ellipse cx="400" cy="300" rx="300" ry="150" fill="#60a5fa" opacity=".08" filter="url(#big)"/>
+<g fill="#fff">
+  <circle cx="120" cy="120" r="2"/><circle cx="350" cy="80" r="1.5"/><circle cx="900" cy="140" r="2.5"/><circle cx="1080" cy="300" r="1.8"/><circle cx="200" cy="450" r="1.5"/><circle cx="1000" cy="500" r="2"/>
+</g>
+<!-- crystal mountains back -->
+<g opacity=".55">
+  <polygon points="0,1100 120,780 260,950 360,700 520,1050 0,1150" fill="url(#crystal2)"/>
+  <polygon points="1200,1100 1050,750 900,980 780,680 620,1050 1200,1150" fill="url(#crystal1)"/>
+</g>
+<!-- main crystals -->
+<g filter="url(#glow)">
+  <polygon points="600,280 700,650 620,720 580,720 500,650" fill="url(#crystal1)" opacity=".9"/>
+  <polygon points="600,280 650,650 620,720 600,340" fill="#ede9fe" opacity=".25"/>
+  <polygon points="430,450 520,750 460,820 400,820 340,750" fill="url(#crystal2)" opacity=".85"/>
+  <polygon points="430,450 480,750 460,820 430,520" fill="#dbeafe" opacity=".2"/>
+  <polygon points="780,480 860,760 810,820 750,820 700,760" fill="url(#crystal3)" opacity=".8"/>
+  <polygon points="780,480 820,760 810,820 780,540" fill="#fce7f3" opacity=".2"/>
+  <polygon points="260,650 330,900 290,950 240,950 190,900" fill="url(#crystal1)" opacity=".7"/>
+  <polygon points="940,660 1010,920 960,960 920,960 870,920" fill="url(#crystal2)" opacity=".7"/>
+</g>
+<!-- ground crystals -->
+<g opacity=".9">
+  <polygon points="0,1300 100,1120 180,1250 280,1080 380,1280 0,1350" fill="#1e1b4b"/>
+  <polygon points="1200,1300 1100,1100 1000,1240 900,1060 800,1280 1200,1350" fill="#1e1b4b"/>
+  <polygon points="380,1300 500,1050 600,1200 720,1020 840,1300" fill="#1a1540"/>
+</g>
+<!-- crystal highlights -->
+<g stroke="#e9d5ff" stroke-width="1.5" fill="none" opacity=".6">
+  <line x1="600" y1="280" x2="600" y2="720"/><line x1="430" y1="450" x2="430" y2="820"/><line x1="780" y1="480" x2="780" y2="820"/>
+</g>
+<!-- sparkles -->
+<g fill="#fff" filter="url(#glow)">
+  <circle cx="600" cy="350" r="4"/><circle cx="430" cy="520" r="3"/><circle cx="780" cy="540" r="3.5"/><circle cx="300" cy="780" r="2.5"/><circle cx="920" cy="800" r="2.5"/>
+</g>
+<ellipse cx="600" cy="1250" rx="500" ry="100" fill="#a855f7" opacity=".12" filter="url(#big)"/>
+<text x="600" y="1500" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="60" fill="#f4f1fb" letter-spacing="8">RISE OF CRYSTAL</text>
+<text x="600" y="1550" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#ddd6fe" letter-spacing="10">UNIVERSO FANTÁSTICO</text>
+</svg>

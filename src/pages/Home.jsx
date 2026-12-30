@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../store/StoreContext'
 import { usePageTitle } from '../lib/usePageTitle'
@@ -6,11 +5,52 @@ import { resolveAsset, statusTone } from '../lib/format'
 import Reveal from '../components/Reveal'
 import Icon from '../components/Icon'
 
-const features = [
-  { icon: 'gamepad', title: 'Juegos con identidad', text: 'Proyectos creados dentro del universo XGamingUniverse111.' },
-  { icon: 'sparkles', title: 'Novedades reales', text: 'Avances, versiones y noticias publicadas desde el portal.' },
-  { icon: 'message', title: 'Comunidad activa', text: 'Perfiles, comentarios y calificaciones para la comunidad.' },
-  { icon: 'shield', title: 'Portal oficial', text: 'Un solo lugar para jugar, seguir y apoyar los proyectos XGU.' },
+const dimensions = [
+  {
+    id: 'extreme',
+    kicker: 'Dimensión 01',
+    title: 'EXTREME',
+    subtitle: 'THE FUTURE OF GAMING',
+    text: 'Tecnología futurista, naves y mundos digitales. El punto de partida donde la velocidad, la visión y la innovación definen el futuro de XGaming.',
+    image: '/worlds/extreme.svg',
+    accent: 'violet',
+  },
+  {
+    id: 'nexus',
+    kicker: 'Dimensión 02',
+    title: 'ENTER THE NEXUS',
+    subtitle: 'PORTAL DIMENSIONAL',
+    text: 'Un portal luminoso que conecta realidades. Energía, partículas y profundidad para cruzar al centro del universo XGU.',
+    image: '/worlds/nexus.svg',
+    accent: 'magenta',
+  },
+  {
+    id: 'neon',
+    kicker: 'Dimensión 03',
+    title: 'DIVE INTO NEON VERSE',
+    subtitle: 'CYBERPUNK WORLD',
+    text: 'Ciudades futuristas, neón y arquitectura tecnológica. Una dimensión donde el pulso digital ilumina cada esquina.',
+    image: '/worlds/neonverse.svg',
+    accent: 'cyan',
+  },
+  {
+    id: 'cyber',
+    kicker: 'Dimensión 04',
+    title: 'CYBER NEXUS PORTAL',
+    subtitle: 'DIMENSIÓN TECNOLÓGICA',
+    text: 'Hologramas, circuitos e inteligencia artificial. La interfaz viva que sostiene la conexión entre mundos y jugadores.',
+    image: '/worlds/cybernexus.svg',
+    accent: 'blue',
+  },
+  {
+    id: 'crystal',
+    kicker: 'Dimensión 05',
+    title: 'RISE OF CRYSTAL',
+    subtitle: 'UNIVERSO FANTÁSTICO',
+    text: 'Montañas cristalinas, energía brillante y paisajes extraordinarios. Un reino donde la fantasía y el poder se elevan.',
+    image: '/worlds/crystal.svg',
+    accent: 'pink',
+  },
 ]
 
 export default function Home() {
@@ -20,7 +60,7 @@ export default function Home() {
   const visibleGames = games.filter((g) => g.visible !== false)
   const featured = visibleGames.filter((g) => g.featured)
   const heroGame = featured[0] || visibleGames[0] || null
-  const list = (featured.length ? featured : visibleGames).slice(0, 4)
+  const list = visibleGames.slice(0, 4)
   const latestNews = news.filter((n) => n.published !== false).slice(0, 3)
   const socials = [
     { key: 'youtube', label: 'YouTube', icon: 'youtube' },
@@ -31,85 +71,109 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero hero--portal">
-        <div className="hero__ambient" aria-hidden="true">
-          <span className="orb orb--violet" />
-          <span className="orb orb--pink" />
-          <span className="orb orb--blue" />
-          <span className="hero__grid-lines" />
+      <section className="cine-hero" aria-label="Portada XGamingUniverse111">
+        <div className="cine-hero__bg" aria-hidden="true">
+          <img className="cine-hero__space" src="/referencias/universo-espacial-concepto.jpg" alt="" loading="eager" fetchpriority="high" />
+          <div className="cine-hero__overlay" />
+          <div className="cine-hero__nebula cine-hero__nebula--a" />
+          <div className="cine-hero__nebula cine-hero__nebula--b" />
+          <div className="cine-hero__nebula cine-hero__nebula--c" />
+          <div className="cine-hero__stars" />
+          <div className="cine-hero__stars cine-hero__stars--b" />
+          <div className="cine-hero__portal" />
+          <div className="cine-hero__planet cine-hero__planet--a" />
+          <div className="cine-hero__planet cine-hero__planet--b" />
+          <div className="cine-hero__gridfloor" />
         </div>
-        <div className="container hero__grid">
-          <Reveal className="hero__copy">
-            <span className="eyebrow"><span className="eyebrow__dot" aria-hidden="true" />Portal oficial XGU</span>
-            <h1>
-              {settings.heroTitle || 'El universo donde'} <span className="text-gradient">nacen tus juegos.</span>
+
+        <div className="container cine-hero__inner">
+          <Reveal className="cine-hero__copy">
+            <span className="eyebrow cine-eyebrow"><span className="eyebrow__dot" aria-hidden="true" />Portal oficial de videojuegos</span>
+            <p className="cine-kicker">ENTER THE NEXUS</p>
+            <h1 className="cine-title">
+              <span className="cine-title__brand">XGAMING</span>
+              <span className="cine-title__brand">UNIVERSE</span>
+              <span className="cine-title__num">111</span>
             </h1>
-            <p className="lead">{settings.heroSubtitle || 'Explora videojuegos, sigue novedades y únete a la comunidad de XGamingUniverse111.'}</p>
-            <div className="hero__actions">
-              <Link to="/juegos" className="btn btn--primary">Explorar videojuegos <Icon name="arrow-right" size={16} /></Link>
-              <Link to="/comunidad" className="btn btn--glow">Unirme a la comunidad</Link>
+            <p className="cine-quote">“Donde los universos cobran vida y las aventuras no tienen límites”.</p>
+            <div className="hero__actions cine-hero__actions">
+              <a href="#dimensiones" className="btn btn--primary">EXPLORE THE UNIVERSE <Icon name="arrow-right" size={16} /></a>
+              <Link to="/comunidad" className="btn btn--glow">JOIN THE COMMUNITY</Link>
             </div>
-            <div className="hero__meta">
-              <div><strong>{visibleGames.length}</strong><span>Videojuegos</span></div>
-              <div><strong>{latestNews.length}+</strong><span>Novedades</span></div>
+            <div className="cine-hero__stats">
+              <div><strong>{visibleGames.length}</strong><span>Mundos jugables</span></div>
+              <div><strong>5</strong><span>Dimensiones</span></div>
               <div><strong>XGU</strong><span>Comunidad</span></div>
             </div>
           </Reveal>
 
-          <Reveal className="hero__visual" delay={120}>
-            {heroGame ? (
-              <div className="hero-card hero-card--game">
-                <div className="hero-card__shine" aria-hidden="true" />
-                <div className="hero-card__top">
-                  <span className="eyebrow eyebrow--plain">{heroGame.featured ? 'Juego destacado' : 'Videojuego'}</span>
-                  <span className={`status-pill status-pill--${statusTone(heroGame.status)}`}>{heroGame.status}</span>
+          <Reveal className="cine-hero__visual" delay={120}>
+            <div className="portal-frame">
+              <div className="portal-frame__ring portal-frame__ring--outer" aria-hidden="true" />
+              <div className="portal-frame__ring portal-frame__ring--mid" aria-hidden="true" />
+              <div className="portal-frame__ring portal-frame__ring--inner" aria-hidden="true" />
+              <div className="portal-frame__core">
+                <img src="/worlds/nexus.svg" alt="Portal dimensional Enter The Nexus" loading="eager" />
+                <div className="portal-frame__label">
+                  <span>ENTER THE NEXUS</span>
+                  <strong>PORTAL ACTIVO</strong>
                 </div>
-                <Link to={`/juegos/${heroGame.slug}`} className="hero-card__media" aria-label={`Ver ${heroGame.title}`}>
-                  <img src={resolveAsset(heroGame.cover)} alt={heroGame.title} loading="eager" />
+              </div>
+              {heroGame && (
+                <Link to={`/juegos/${heroGame.slug}`} className="portal-frame__featured">
+                  <span className="portal-frame__featured-tag">JUEGO DESTACADO</span>
+                  <span className="portal-frame__featured-name">{heroGame.title}</span>
+                  <span className="portal-frame__featured-cta">Ver juego <Icon name="arrow-right" size={14} /></span>
                 </Link>
-                <div className="hero-card__info">
-                  <div>
-                    <span className="product-card__category">XGamingUniverse111</span>
-                    <h2>{heroGame.title}</h2>
-                  </div>
-                  <div className="hero-card__price"><span>Versión</span><strong>{heroGame.version || '—'}</strong></div>
-                </div>
-                <div className="hero-card__actions">
-                  {heroGame.playUrl ? <a className="btn btn--primary btn--full" href={heroGame.playUrl} target="_blank" rel="noopener noreferrer"><Icon name="play" size={16} /> Jugar</a> : <Link className="btn btn--primary btn--full" to={`/juegos/${heroGame.slug}`}>Ver juego <Icon name="arrow-right" size={16} /></Link>}
-                </div>
-                <div className="float-card float-card--one" aria-hidden="true"><Icon name="gamepad" size={15} /><span>Listo para jugar</span></div>
-                <div className="float-card float-card--two" aria-hidden="true"><span className="float-card__dot" />Universo XGU</div>
-              </div>
-            ) : (
-              <div className="hero-card hero-card--empty">
-                <Icon name="gamepad" size={28} />
-                <h2>Próximamente</h2>
-                <p>Los videojuegos aparecerán aquí cuando se publiquen desde administración.</p>
-                <Link to="/admin" className="btn btn--glow">Ir al panel</Link>
-              </div>
-            )}
+              )}
+            </div>
           </Reveal>
         </div>
+
+        <a className="cine-scroll" href="#dimensiones" aria-label="Bajar a dimensiones">
+          <span>SCROLL</span>
+          <span className="cine-scroll__line" />
+        </a>
       </section>
 
-      <section className="trust-strip" aria-label="Pilares">
-        <div className="container trust-strip__grid">
-          {features.map((item, i) => (
-            <Reveal key={item.title} className="trust-item" delay={i * 70}>
-              <span className="trust-item__icon"><Icon name={item.icon} size={20} /></span>
-              <div><strong>{item.title}</strong><p>{item.text}</p></div>
+      <section className="dimensions-intro section" id="dimensiones">
+        <div className="container">
+          <Reveal className="section-head section-head--center">
+            <div>
+              <span className="eyebrow eyebrow--plain">Universos XGU</span>
+              <h2>Cinco dimensiones. <span className="text-gradient">Un solo universo.</span></h2>
+              <p className="section-head__sub">Cada mundo tiene su propia energía, historia y atmósfera. Desplázate y descubre el universo XGamingUniverse111.</p>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="dimensions-list">
+          {dimensions.map((world, i) => (
+            <Reveal key={world.id} className={`world-block world-block--${world.accent} ${i % 2 === 1 ? 'world-block--reverse' : ''}`} delay={0}>
+              <div className="world-block__media">
+                <img src={world.image} alt={`${world.title} - ${world.subtitle}`} loading="lazy" />
+                <div className="world-block__media-overlay" />
+                <div className="world-block__kicker-mobile">{world.kicker}</div>
+              </div>
+              <div className="world-block__content">
+                <span className="eyebrow eyebrow--plain">{world.kicker}</span>
+                <p className="world-block__subtitle">{world.subtitle}</p>
+                <h2 className="world-block__title">{world.title}</h2>
+                <p className="world-block__text">{world.text}</p>
+                <a href="#catalogo" className="link-arrow">Ver videojuegos <Icon name="arrow-right" size={16} /></a>
+              </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--alt" id="catalogo">
         <div className="container">
           <Reveal className="section-head">
             <div>
-              <span className="eyebrow eyebrow--plain">Biblioteca</span>
-              <h2>Videojuegos <span className="text-gradient">destacados</span></h2>
-              <p className="section-head__sub">Explora los proyectos del universo XGamingUniverse111.</p>
+              <span className="eyebrow eyebrow--plain">Catálogo</span>
+              <h2>Videojuegos del <span className="text-gradient">universo</span></h2>
+              <p className="section-head__sub">Entra, juega y sigue la evolución de cada proyecto.</p>
             </div>
             <Link to="/juegos" className="link-arrow">Ver todos <Icon name="arrow-right" size={16} /></Link>
           </Reveal>
@@ -119,12 +183,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--alt">
+      <section className="section community-cta">
         <div className="container split-feature">
           <Reveal className="split-feature__copy">
             <span className="eyebrow eyebrow--plain">Comunidad</span>
-            <h2>Hecho para jugadores y <span className="text-gradient">creadores.</span></h2>
-            <p className="lead">Crea tu perfil, comenta, califica juegos y envía tu proyecto para ser publicado en XGamingUniverse111.</p>
+            <h2>Únete al <span className="text-gradient">Nexus</span></h2>
+            <p className="lead">Crea tu perfil, comenta, califica videojuegos y sigue los próximos lanzamientos de XGamingUniverse111.</p>
             <div className="hero__actions">
               <Link to="/comunidad" className="btn btn--primary">Entrar a la comunidad</Link>
               <Link to="/acceso" className="btn btn--glow">Crear cuenta</Link>
@@ -132,21 +196,21 @@ export default function Home() {
           </Reveal>
           <Reveal className="split-feature__panel" delay={120}>
             <div className="glass-panel">
-              <div className="glass-panel__row"><Icon name="user" size={18} /><div><strong>Perfiles</strong><span>Identidad dentro del portal.</span></div></div>
-              <div className="glass-panel__row"><Icon name="message" size={18} /><div><strong>Comentarios</strong><span>Conversación en cada juego.</span></div></div>
-              <div className="glass-panel__row"><Icon name="star" size={18} /><div><strong>Calificaciones</strong><span>Valora los proyectos.</span></div></div>
-              <div className="glass-panel__row"><Icon name="upload" size={18} /><div><strong>Solicitudes</strong><span>Envía tu videojuego al portal.</span></div></div>
+              <div className="glass-panel__row"><Icon name="user" size={18} /><div><strong>Perfiles</strong><span>Tu identidad dentro del universo XGU.</span></div></div>
+              <div className="glass-panel__row"><Icon name="message" size={18} /><div><strong>Comentarios</strong><span>Habla de cada juego con la comunidad.</span></div></div>
+              <div className="glass-panel__row"><Icon name="star" size={18} /><div><strong>Calificaciones</strong><span>Valora y apoya cada proyecto.</span></div></div>
+              <div className="glass-panel__row"><Icon name="news" size={18} /><div><strong>Novedades</strong><span>Sigue avances y lanzamientos.</span></div></div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <Reveal className="section-head">
             <div>
               <span className="eyebrow eyebrow--plain">Novedades</span>
-              <h2>Lo último del <span className="text-gradient">universo</span></h2>
+              <h2>Señales del <span className="text-gradient">universo</span></h2>
             </div>
             <Link to="/novedades" className="link-arrow">Ver novedades <Icon name="arrow-right" size={16} /></Link>
           </Reveal>
@@ -156,12 +220,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--alt">
+      <section className="section">
         <div className="container">
           <Reveal className="section-head section-head--center">
             <div>
               <span className="eyebrow eyebrow--plain">Redes sociales</span>
-              <h2>Sigue el <span className="text-gradient">universo XGU</span></h2>
+              <h2>Sigue la señal <span className="text-gradient">XGU</span></h2>
               <p className="section-head__sub">Canales oficiales para avances, clips y comunidad.</p>
             </div>
           </Reveal>
