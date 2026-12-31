@@ -158,6 +158,20 @@ export async function mutation(action, payload = {}) {
       if (error) throw new Error(error.message)
       return { user: data }
     }
+    case 'profile.changePassword': {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) throw new Error('Debes iniciar sesión.')
+      const next = String(payload.new_password || '')
+      const current = String(payload.current_password || '')
+      if (next.length < 8) throw new Error('La nueva contraseña debe tener al menos 8 caracteres.')
+      if (current) {
+        const { error: verifyError } = await supabase.auth.signInWithPassword({ email: user.email, password: current })
+        if (verifyError) throw new Error('La contraseña actual no es correcta.')
+      }
+      const { error } = await supabase.auth.updateUser({ password: next })
+      if (error) throw new Error(error.message)
+      return { ok: true }
+    }
     case 'admin.game.upsert': {
       const row = { ...payload.game }
       if (!row.id) delete row.id

@@ -125,6 +125,9 @@ export function StoreProvider({ children }) {
       await refreshSession()
       return r
     },
+    async changePassword(payload) {
+      return run(() => api.mutation('profile.changePassword', payload), 'Contraseña actualizada.')
+    },
     async toggleComment(comment) {
       return run(() => api.mutation('admin.comment.toggle', { id: comment.id, visible: !comment.visible }), comment.visible ? 'Comentario ocultado.' : 'Comentario visible.')
     },

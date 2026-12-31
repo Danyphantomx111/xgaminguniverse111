@@ -131,7 +131,7 @@ function localApiHandler() {
             const body = await readBody(req)
             const action = body.action
             const payload = body.payload || {}
-            const pub = ['comment.create', 'rating.upsert', 'submission.create', 'profile.update']
+            const pub = ['comment.create', 'rating.upsert', 'submission.create', 'profile.update', 'profile.changePassword']
             const admin = action?.startsWith('admin.')
             const needsAuth = pub.includes(action) || admin
             if (needsAuth && !me) return json(res, 401, { error: 'Debes iniciar sesión.' })
@@ -165,6 +165,14 @@ function localApiHandler() {
                 me.bio = String(payload.bio || '').trim().slice(0, 180)
                 me.avatar_url = String(payload.avatar_url || '').trim()
                 writeDb(db); return json(res, 200, { user: safeUser(me) })
+              }
+              case 'profile.changePassword': {
+                const current = String(payload.current_password || '')
+                const next = String(payload.new_password || '')
+                if (!verifyPassword(current, me.password_hash)) return json(res, 400, { error: 'La contraseña actual no es correcta.' })
+                if (next.length < 8) return json(res, 400, { error: 'La nueva contraseña debe tener al menos 8 caracteres.' })
+                me.password_hash = hashPassword(next)
+                writeDb(db); return json(res, 200, { ok: true })
               }
               case 'admin.game.upsert': {
                 const g = payload.game || {}
