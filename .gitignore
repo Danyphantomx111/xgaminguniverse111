@@ -7,3 +7,6 @@
 data/local-db.json
 dist
 node_modules
+
+# juego externo de prueba (35MB, no va al repo fuente)
+public/juegos/la-ultima-luz/
