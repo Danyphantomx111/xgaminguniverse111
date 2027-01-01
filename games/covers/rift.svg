@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0014"/><stop offset="100%" stop-color="#05000a"/></linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+    <filter id="g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g stroke="url(#neon)" stroke-width="2" fill="none" opacity=".35">
+    <path d="M0 520 L420 420 L600 460 L780 420 L1200 520"/><path d="M0 580 L380 470 L600 520 L820 470 L1200 580"/>
+    <path d="M0 660 L320 540 L600 610 L880 540 L1200 660"/><path d="M0 760 L240 640 L600 730 L960 640 L1200 760"/>
+  </g>
+  <g stroke="#ec4899" stroke-width="1.5" opacity=".25"><line x1="600" y1="460" x2="100" y2="800"/><line x1="600" y1="460" x2="300" y2="800"/><line x1="600" y1="460" x2="500" y2="800"/><line x1="600" y1="460" x2="700" y2="800"/><line x1="600" y1="460" x2="900" y2="800"/><line x1="600" y1="460" x2="1100" y2="800"/></g>
+  <path d="M200 380 L1000 380" stroke="url(#neon)" stroke-width="3" filter="url(#g)" opacity=".9"/>
+  <path d="M260 330 L940 330" stroke="#a855f7" stroke-width="1.5" filter="url(#g)" opacity=".6"/>
+  <text x="600" y="300" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="110" fill="#f4f1fb" filter="url(#g)">NEON RIFT</text>
+  <text x="600" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#f0abfc" letter-spacing="16">ARCADE • VELOCIDAD</text>
+</svg>

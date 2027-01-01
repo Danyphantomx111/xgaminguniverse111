@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2=".5" y2="1"><stop offset="0%" stop-color="#02101f"/><stop offset="50%" stop-color="#061228"/><stop offset="100%" stop-color="#01040a"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="big"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="1600" fill="url(#bg)"/>
+<!-- circuit grid -->
+<g stroke="#1e3a5f" stroke-width="1" opacity=".6">
+  <path d="M0 200 H1200 M0 400 H1200 M0 600 H1200 M0 800 H1200 M0 1000 H1200 M0 1200 H1200 M0 1400 H1200"/>
+  <path d="M100 0 V1600 M300 0 V1600 M500 0 V1600 M700 0 V1600 M900 0 V1600 M1100 0 V1600"/>
+</g>
+<!-- circuit traces -->
+<g stroke="#38bdf8" stroke-width="2" fill="none" filter="url(#glow)" opacity=".8">
+  <path d="M100 400 H300 V600 H500 V500 H700"/><circle cx="100" cy="400" r="5" fill="#38bdf8"/><circle cx="700" cy="500" r="5" fill="#38bdf8"/>
+  <path d="M1100 300 H900 V500 H800 V700 H600 V800"/><circle cx="1100" cy="300" r="5" fill="#a855f7"/><circle cx="600" cy="800" r="5" fill="#a855f7"/>
+  <path d="M200 1200 V1000 H400 V1100 H600"/><circle cx="200" cy="1200" r="5" fill="#22d3ee"/><circle cx="600" cy="1100" r="5" fill="#22d3ee"/>
+  <path d="M1000 1200 H800 V1000 H900 V900"/><circle cx="1000" cy="1200" r="5" fill="#f472b6"/>
+</g>
+<!-- central hologram -->
+<ellipse cx="600" cy="780" rx="420" ry="180" fill="#38bdf8" opacity=".05" filter="url(#big)"/>
+<g transform="translate(600 760)">
+  <ellipse cx="0" cy="0" rx="260" ry="260" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity=".35"/>
+  <ellipse cx="0" cy="0" rx="200" ry="200" fill="none" stroke="#a855f7" stroke-width="2" opacity=".6" filter="url(#glow)"/>
+  <ellipse cx="0" cy="0" rx="140" ry="140" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity=".7"/>
+  <ellipse cx="0" cy="0" rx="80" ry="80" fill="none" stroke="#e879f9" stroke-width="2" opacity=".8" filter="url(#glow)"/>
+  <circle cx="0" cy="0" r="24" fill="#67e8f9" opacity=".15" filter="url(#big)"/>
+  <circle cx="0" cy="0" r="10" fill="#a5f3fc" filter="url(#glow)"/>
+  <!-- hexagon -->
+  <polygon points="0,-110 95,-55 95,55 0,110 -95,55 -95,-55" fill="none" stroke="#67e8f9" stroke-width="1.5" opacity=".7"/>
+  <polygon points="0,-170 147,-85 147,85 0,170 -147,85 -147,-85" fill="none" stroke="#a855f7" stroke-width="1" opacity=".35"/>
+  <!-- crosshair lines -->
+  <line x1="-300" y1="0" x2="-220" y2="0" stroke="#38bdf8" stroke-width="1" opacity=".6"/>
+  <line x1="220" y1="0" x2="300" y2="0" stroke="#38bdf8" stroke-width="1" opacity=".6"/>
+  <line x1="0" y1="-300" x2="0" y2="-220" stroke="#38bdf8" stroke-width="1" opacity=".6"/>
+  <line x1="0" y1="220" x2="0" y2="300" stroke="#38bdf8" stroke-width="1" opacity=".6"/>
+  <!-- data nodes -->
+  <circle cx="200" cy="0" r="6" fill="#38bdf8" filter="url(#glow)"/>
+  <circle cx="-200" cy="0" r="6" fill="#38bdf8" filter="url(#glow)"/>
+  <circle cx="0" cy="-200" r="6" fill="#e879f9" filter="url(#glow)"/>
+  <circle cx="0" cy="200" r="6" fill="#e879f9" filter="url(#glow)"/>
+  <circle cx="141" cy="-141" r="4" fill="#22d3ee"/><circle cx="-141" cy="141" r="4" fill="#22d3ee"/>
+</g>
+<!-- HUD panels -->
+<g stroke="#38bdf8" stroke-width="1" fill="none" opacity=".5">
+  <rect x="60" y="180" width="220" height="120" rx="6"/><line x1="80" y1="220" x2="250" y2="220"/><line x1="80" y1="250" x2="200" y2="250"/><line x1="80" y1="280" x2="230" y2="280"/>
+  <rect x="920" y="1180" width="220" height="120" rx="6"/><line x1="940" y1="1220" x2="1110" y2="1220"/><line x1="940" y1="1250" x2="1060" y2="1250"/><line x1="940" y1="1280" x2="1090" y2="1280"/>
+</g>
+<g fill="#38bdf8" font-family="monospace" font-size="14" opacity=".55">
+  <text x="80" y="210">SYS://NEXUS.CORE</text><text x="80" y="245">STATUS: ONLINE</text><text x="80" y="275">SIGNAL: 98.7%</text>
+  <text x="940" y="1210">AI::DIMENSION_LINK</text><text x="940" y="1245">PORTAL: ACTIVE</text><text x="940" y="1275">LATENCY: 0.003ms</text>
+</g>
+<text x="600" y="1500" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="52" fill="#f4f1fb" letter-spacing="6">CYBER NEXUS PORTAL</text>
+<text x="600" y="1550" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#67e8f9" letter-spacing="10">DIMENSIÓN TECNOLÓGICA</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0%" stop-color="#120826"/><stop offset="45%" stop-color="#0a1638"/><stop offset="100%" stop-color="#02040a"/></linearGradient>
+  <radialGradient id="neb1" cx="30%" cy="25%" r="45%"><stop offset="0%" stop-color="#a855f7" stop-opacity=".55"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="neb2" cx="75%" cy="60%" r="40%"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="neb3" cx="60%" cy="30%" r="30%"><stop offset="0%" stop-color="#ec4899" stop-opacity=".35"/><stop offset="100%" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
+  <radialGradient id="planet" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="50%" stop-color="#4338ca"/><stop offset="100%" stop-color="#0f0720"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow2"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="1600" fill="url(#bg)"/>
+<ellipse cx="360" cy="420" rx="520" ry="360" fill="url(#neb1)"/>
+<ellipse cx="900" cy="980" rx="480" ry="420" fill="url(#neb2)"/>
+<ellipse cx="700" cy="450" rx="360" ry="260" fill="url(#neb3)"/>
+<g fill="#fff">
+  <circle cx="100" cy="120" r="2.5"/><circle cx="280" cy="200" r="1.5"/><circle cx="520" cy="90" r="2"/><circle cx="860" cy="160" r="1.8"/><circle cx="1050" cy="260" r="2.2"/><circle cx="160" cy="520" r="1.5"/><circle cx="980" cy="480" r="1.2"/><circle cx="720" cy="740" r="2"/><circle cx="340" cy="860" r="1.5"/><circle cx="1100" cy="820" r="2.5"/><circle cx="600" cy="1100" r="1.8"/><circle cx="200" cy="1280" r="2"/><circle cx="900" cy="1350" r="1.5"/><circle cx="450" cy="1450" r="2.2"/>
+</g>
+<g filter="url(#glow2)" opacity=".7"><circle cx="260" cy="350" r="3" fill="#e9d5ff"/><circle cx="940" cy="700" r="3" fill="#93c5fd"/><circle cx="560" cy="1250" r="3" fill="#f9a8d4"/></g>
+<!-- distant planet -->
+<circle cx="860" cy="420" r="170" fill="url(#planet)"/>
+<ellipse cx="860" cy="420" rx="260" ry="52" fill="none" stroke="#c4b5fd" stroke-width="2" opacity=".35" transform="rotate(-18 860 420)"/>
+<ellipse cx="860" cy="420" rx="300" ry="70" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity=".2" transform="rotate(-18 860 420)"/>
+<!-- futuristic city silhouette -->
+<g fill="#0b0820" opacity=".95">
+  <rect x="0" y="1180" width="1200" height="420"/>
+  <polygon points="0,1200 0,980 60,980 60,900 120,900 120,1020 180,1020 180,860 240,860 240,960 320,960 320,780 390,760 460,780 460,940 540,940 540,840 620,840 620,700 700,680 780,700 780,860 860,860 860,950 940,950 940,820 1000,800 1060,820 1060,960 1120,960 1120,1040 1200,1040 1200,1200"/>
+</g>
+<!-- neon windows -->
+<g fill="#a855f7" opacity=".8" filter="url(#glow)">
+  <rect x="200" y="900" width="8" height="18"/><rect x="220" y="930" width="8" height="18"/><rect x="340" y="820" width="8" height="18"/><rect x="360" y="860" width="8" height="18"/><rect x="640" y="740" width="8" height="18"/><rect x="660" y="780" width="8" height="18"/><rect x="680" y="740" width="8" height="18"/><rect x="960" y="860" width="8" height="18"/><rect x="980" y="900" width="8" height="18"/>
+</g>
+<g fill="#38bdf8" opacity=".7" filter="url(#glow)">
+  <rect x="210" y="960" width="8" height="18"/><rect x="350" y="900" width="8" height="18"/><rect x="650" y="820" width="8" height="18"/><rect x="970" y="940" width="8" height="18"/><rect x="1040" y="860" width="8" height="18"/>
+</g>
+<!-- horizon glow -->
+<ellipse cx="600" cy="1180" rx="700" ry="120" fill="#7c3aed" opacity=".2" filter="url(#glow2)"/>
+<ellipse cx="600" cy="1180" rx="400" ry="50" fill="#ec4899" opacity=".15" filter="url(#glow2)"/>
+<!-- ships -->
+<g filter="url(#glow)">
+  <path d="M320 1050 L350 1060 L320 1070 L326 1060 Z" fill="#e9d5ff"/>
+  <path d="M820 980 L860 994 L820 1008 L828 994 Z" fill="#93c5fd"/>
+</g>
+<text x="600" y="1500" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="54" fill="#f4f1fb" letter-spacing="8">EXTREME</text>
+<text x="600" y="1550" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#c4b5fd" letter-spacing="10">THE FUTURE OF GAMING</text>
+</svg>
